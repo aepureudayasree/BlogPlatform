@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevInsights - Blog Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <h1 class="logo">✍️ DevInsights</h1>
+            <button id="navCreateBtn" class="primary-btn">+ Create Post</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="blog-feed-section" id="blogFeedSection">
+            <h2>Latest Articles</h2>
+            <div class="posts-grid" id="postsGrid">
+                </div>
+        </section>
+
+        <section class="reading-pane-section" id="readingPaneSection">
+            <div id="emptyStateHint" class="empty-state">
+                <p>Select an article from the left column to read the content and view reader comments.</p>
+            </div>
+            
+            <article id="activeArticleContainer" class="hidden">
+                <h1 id="articleTitle">Post Title Placeholder</h1>
+                <p class="article-meta">Published on <span id="articleDate">Date</span></p>
+                <div id="articleBody" class="article-body">
+                    </div>
+                
+                <hr class="section-divider">
+
+                <div class="comments-container">
+                    <h3>Discussion (<span id="commentCount">0</span>)</h3>
+                    <div id="commentsList" class="comments-list">
+                        </div>
+                    
+                    <form id="commentForm" class="comment-form">
+                        <input type="text" id="commenterName" placeholder="Your Name" required>
+                        <textarea id="commentText" rows="3" placeholder="Join the discussion..." required></textarea>
+                        <button type="submit" class="secondary-btn">Post Comment</button>
+                    </form>
+                </div>
+            </article>
+        </section>
+
+        <div id="createPostModal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>Draft New Article</h3>
+                    <button id="closeModalBtn" class="close-btn">&times;</button>
+                </div>
+                <form id="newPostForm">
+                    <div class="form-group">
+                        <label for="postTitleInput">Article Title</label>
+                        <input type="text" id="postTitleInput" placeholder="Enter an engaging headline..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="postBodyInput">Content Body</label>
+                        <textarea id="postBodyInput" rows="8" placeholder="Write your content here..." required></textarea>
+                    </div>
+                    <button type="submit" class="primary-btn block-btn">Publish Post</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

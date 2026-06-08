@@ -1,0 +1,263 @@
+/* Core Reset Rules */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #f3f4f6;
+    color: #1f2937;
+    min-height: 100vh;
+}
+
+/* Header Area */
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    color: #2563eb;
+}
+
+/* Layout Workspace Structure */
+.main-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Left panel slightly smaller than right reader */
+    gap: 30px;
+}
+
+/* Left Column: Feed Summary Cards */
+.blog-feed-section h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #4b5563;
+}
+
+.posts-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.post-card-summary {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.post-card-summary:hover {
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.post-card-summary.selected-active {
+    border-left: 5px solid #2563eb;
+    background-color: #eff6ff;
+}
+
+.post-card-summary h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+.post-card-summary p {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+/* Right Column: Reading Split Pane */
+.reading-pane-section {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 30px;
+    min-height: 500px;
+}
+
+.empty-state {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #9ca3af;
+    text-align: center;
+    font-size: 15px;
+}
+
+#articleTitle {
+    font-size: 28px;
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+.article-meta {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 20px;
+}
+
+.article-body {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #374151;
+    white-space: pre-wrap; /* Keeps user typed paragraph breaks readable */
+}
+
+.section-divider {
+    margin: 30px 0;
+    border: 0;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Comments Style Architecture */
+.comments-container h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.comment-node {
+    background: #f9fafb;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: 1px solid #f3f4f6;
+}
+
+.comment-node h5 {
+    font-size: 13px;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.comment-node p {
+    font-size: 14px;
+    color: #4b5563;
+}
+
+/* Forms & Buttons UI elements */
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.comment-form input, .comment-form textarea, .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.comment-form input:focus, .comment-form textarea:focus, .form-group input:focus, .form-group textarea:focus {
+    border-color: #2563eb;
+}
+
+.primary-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.primary-btn:hover { background-color: #1d4ed8; }
+
+.secondary-btn {
+    background-color: #4b5563;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.secondary-btn:hover { background-color: #374151; }
+
+/* Dialog Overlay Modal Structure */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-card {
+    background: white;
+    width: 500px;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #9ca3af;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.block-btn { width: 100%; padding: 12px; margin-top: 10px; }
+
+/* Visibility Modifiers */
+.hidden { display: none !important; }
